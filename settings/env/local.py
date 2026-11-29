@@ -3,6 +3,8 @@ from settings.base import *  # noqa: F401,F403
 
 DEBUG = True
 ALLOWED_HOSTS: list[str] = ["127.0.0.1", "localhost"]
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+DEFAULT_FROM_EMAIL = "noreply@blog.local"
 
 DATABASES = {
     "default": {
