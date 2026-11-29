@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+settings/.env
+celerybeat-schedule*
+*.mo
+.idea/
+.vscode/
+.DS_Store
+.claude/
+CLAUDE.md
