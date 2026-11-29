@@ -18,11 +18,11 @@ def find_queryset_object_by_query_pk(
         @wraps(func)
         def wrapper(
                 self: Any, request: DRFRequest, *args: Any, **kwargs: Any
-        ) -> DRFRequest:
+        ) -> DRFResponse:
             pk: str = kwargs.get("pk", "")
             if not pk.isdigit():
-                return DRFRequest(
-                    data={"detail": [f"{entity_name} ID must be number."]},
+                return DRFResponse(
+                    data={"detail": [f"{entity_name} ID must be a number."]},
                     status= HTTP_400_BAD_REQUEST
                 )
             objects: QuerySet = (
@@ -31,8 +31,8 @@ def find_queryset_object_by_query_pk(
             try:
                 kwargs["object"] = objects.get(pk=pk)
             except objects.model.DoesNotExist:
-                return DRFRequest(
-                    data={"detail": [f"{entity_name} not found."]},
+                return DRFResponse(
+                    data={"detail": [f"{entity_name} with ID {pk} not found."]},
                     status= HTTP_404_NOT_FOUND,
                 )
             return func(self, request, *args, **kwargs)
@@ -41,15 +41,15 @@ def find_queryset_object_by_query_pk(
 
 def validate_serializer_data(
         serializer_class: type[Serializer],
-        method: Optional[tuple[str, ...]] = None,
+        methods: Optional[tuple[str, ...]] = None,
         with_instance: bool = True,
 ) -> Callable:
     def decorator(func: Callable) -> Callable:
         @wraps(func)
         def wrapper(
                 self: Any, request: DRFRequest, *args: Any, **kwargs: Any
-        ) -> DRFRequest:
-            if method is None or request.method not in method:
+        ) -> DRFResponse:
+            if methods is not None and request.method not in methods:
                 return func(self, request, *args, **kwargs)
             data: Any = (
                 request.data if request.method in BODY_METHODS else request.query_params
@@ -73,7 +73,7 @@ def with_current_user(func: Callable) -> Callable:
     @wraps(func)
     def wrapper(
             self: Any, request: DRFRequest, *args: Any, **kwargs: Any
-    ) -> DRFRequest:
+    ) -> DRFResponse:
         kwargs["object"] = request.user
         return func(self, request, *args, **kwargs)
     return wrapper

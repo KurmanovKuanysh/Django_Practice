@@ -4,8 +4,8 @@ from django.contrib.auth import get_user_model, password_validation
 from rest_framework.serializers import ModelSerializer, ValidationError, Serializer,EmailField, CharField
 User = get_user_model()
 
-INVALID_CREDENTIALS_MESSAGE = "Invalid credentials."
-EMAIL_TAKEN_MESSAGE = "A user with that email already exists."
+INVALID_CREDENTIALS_MESSAGE = "Invalid email or password."
+EMAIL_TAKEN_MESSAGE = "A user with this email already exists."
 
 class UserSerializer(ModelSerializer):
     class Meta:
@@ -16,7 +16,8 @@ class UserRegisterSerializer(ModelSerializer):
     class Meta:
         model = User
         fields = ("id", "email","password", "first_name", "last_name")
-        reate_only_fields = ("id",)
+        read_only_fields = ("id",)
+        extra_kwargs = {"password": {"write_only": True}}
     def validate_email(self, value: str) -> str:
         email: str = value.lower()
         if User.objects.filter(email=email).exists():

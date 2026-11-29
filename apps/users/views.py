@@ -9,9 +9,9 @@ from rest_framework.viewsets import ViewSet
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
-from apps.absracts.decorators import validate_serializer_data, with_current_user
+from apps.abstracts.decorators import validate_serializer_data, with_current_user
 
-from apps.absracts.mixins import DRFResponseMixin
+from apps.abstracts.mixins import DRFResponseMixin
 from apps.users.constants import ACCESS_TOKEN_HEADER, REFRESH_TOKEN_HEADER
 from apps.users.serializers import (
     UserLoginSerializer,
